@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/Img";
 import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
 import { pageMeta } from "@/components/seo";

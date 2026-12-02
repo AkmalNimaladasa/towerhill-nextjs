@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/Img";
 import { PageHero } from "@/components/PageHero";
 import { pageMeta, JsonLd, abs } from "@/components/seo";
 import { FaqList } from "@/components/FaqList";

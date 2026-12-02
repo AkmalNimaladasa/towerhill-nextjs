@@ -21,14 +21,14 @@ const bricolage = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
+  metadataBase: new URL(site.url.replace(/\/?$/, "/")),
   title: { default: `${site.name} | Science, Maths & Psychology Classes in Panadura`, template: `%s | ${site.shortName}` },
   description: site.description,
   applicationName: site.name,
   alternates: { canonical: abs("/") },
   openGraph: { siteName: site.name, locale: "en_LK", type: "website", images: [{ url: abs("/og.png"), width: 1200, height: 630 }] },
   twitter: { card: "summary_large_image" },
-  icons: { icon: "/icon.svg", apple: "/apple-touch-icon.png" },
+  icons: { icon: abs("/icon.svg"), apple: abs("/apple-touch-icon.png") },
   verification: process.env.NEXT_PUBLIC_GSC_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION } : undefined,
   formatDetection: { telephone: true },
 };

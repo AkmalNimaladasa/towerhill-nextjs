@@ -67,6 +67,8 @@ Analytics scripts load only after a visitor accepts the consent banner, and the 
 
 **Netlify / Cloudflare Pages:** build command `npm run build`, output directory `out`.
 
+**GitHub Pages:** the live copy is published from the `towerhill-site` repo at https://akmalnimaladasa.github.io/towerhill-site/. Because Pages serves it from a sub-folder, build with `NEXT_PUBLIC_BASE_PATH=/towerhill-site NEXT_PUBLIC_SITE_URL=https://akmalnimaladasa.github.io/towerhill-site npm run build`, then copy `out/` into that repo (keep its `.nojekyll`). With a custom domain, leave `NEXT_PUBLIC_BASE_PATH` unset.
+
 **Shared hosting (cPanel):** run `npm run build` locally and upload the contents of `out/` to `public_html`. The `404.html` file is the custom error page.
 
 Rebuild and redeploy after any content change.

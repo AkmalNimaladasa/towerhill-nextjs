@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/Img";
 import Link from "next/link";
 import { pageMeta, JsonLd, personSchema, Breadcrumbs } from "@/components/seo";
 import { lead } from "@/content/faculty";

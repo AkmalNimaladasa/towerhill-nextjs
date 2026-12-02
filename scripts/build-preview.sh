@@ -3,7 +3,7 @@
 # Not needed for normal deployment: use `npm run build` instead.
 set -euo pipefail
 rm -rf preview
-PREVIEW_BASE_PATH=/_f/v1 npx next build
+NEXT_PUBLIC_BASE_PATH=/_f/v1 ASSET_PREFIX=/_f/v1/assets npx next build
 cp -r out preview && mkdir preview/assets && mv preview/_next preview/assets/_next
 rm -rf preview/_not-found preview/sitemap.xml preview/robots.txt && find preview -name "*.txt" -delete
 python3 - <<'PY'

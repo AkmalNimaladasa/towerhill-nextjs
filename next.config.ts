@@ -11,8 +11,10 @@ const nextConfig: NextConfig = {
   images: { unoptimized: true },
   reactStrictMode: true,
   // Only for the hosted preview: some preview hosts reserve the "_next" folder name at the root.
-  // Hosted-preview builds only (see scripts/build-preview.sh); production builds ignore these.
-  ...(process.env.PREVIEW_BASE_PATH ? { basePath: process.env.PREVIEW_BASE_PATH, assetPrefix: `${process.env.PREVIEW_BASE_PATH}/assets` } : {}),
+  // Set NEXT_PUBLIC_BASE_PATH when the site lives in a sub-folder, e.g. "/towerhill-site" on GitHub Pages.
+  ...(process.env.NEXT_PUBLIC_BASE_PATH ? { basePath: process.env.NEXT_PUBLIC_BASE_PATH } : {}),
+  // Only for the Claude artifact preview (scripts/build-preview.sh), whose host reserves "_next" at the root.
+  ...(process.env.ASSET_PREFIX ? { assetPrefix: process.env.ASSET_PREFIX } : {}),
 };
 
 export default nextConfig;

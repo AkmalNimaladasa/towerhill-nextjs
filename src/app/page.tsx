@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import Image from "@/components/Img";
 import { ArrowUpRight, MapPin, Phone } from "lucide-react";
 import { HeroStage } from "@/components/three/HeroStage";
 import { Magnetic } from "@/components/Magnetic";

@@ -4,7 +4,7 @@ import { ChevronRight } from "lucide-react";
 import { site, fullAddress } from "@/content/site";
 import { lead } from "@/content/faculty";
 
-export const abs = (path = "/") => new URL(path, site.url).toString();
+export const abs = (path = "/") => `${site.url.replace(/\/$/, "")}${path.startsWith("/") ? path : `/${path}`}`;
 
 export function pageMeta({ title, description, path, image = "/og.png", type = "website" }: { title: string; description: string; path: string; image?: string; type?: "website" | "article" }): Metadata {
   return {
