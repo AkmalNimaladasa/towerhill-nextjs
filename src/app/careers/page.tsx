@@ -3,17 +3,16 @@ import { PageHero } from "@/components/PageHero";
 import { pageMeta, JsonLd, abs } from "@/components/seo";
 import { FaqList } from "@/components/FaqList";
 import { TeacherApplicationForm } from "@/components/forms/TeacherApplicationForm";
-import { site, fullAddress } from "@/content/site";
+import { site } from "@/content/site";
 import type { Faq } from "@/content/faqs";
+import { openings } from "@/content/careers";
+import { ApplyLink } from "@/components/ApplyLink";
 
 export const metadata = pageMeta({
   title: "Teaching Vacancies in Panadura: Join Tower Hill",
-  description: "Teach science, maths, psychology or O/L subjects at Tower Hill Educational Institute in Panadura or online. Send a short application on WhatsApp.",
+  description: "Now hiring an Edexcel IGCSE Chemistry tutor. Teach science, maths, psychology or O/L subjects at Tower Hill Educational Institute in Panadura or online, and apply on WhatsApp.",
   path: "/careers/",
 });
-
-/** TODO: add real openings here. Each one is listed on the page and gets JobPosting structured data. */
-const openings: { title: string; subject: string; format: string; type: "PART_TIME" | "FULL_TIME" | "CONTRACTOR"; description: string; posted: string }[] = [];
 
 const reasons = [
   { t: "Small groups", d: "Teach students you get to know, online or in Panadura, rather than packed halls." },
@@ -32,8 +31,9 @@ const recruitFaqs: Faq[] = [
 export default function CareersPage() {
   return (
     <>
-      <PageHero crumbs={[{ name: "Careers", href: "/careers/" }]} title="Teach at Tower Hill" intro={<>Tower Hill is growing its teaching team for online international-syllabus classes and in-person seminars in Panadura.</>}>
-        <a href="#apply" className="btn btn-primary">Apply now</a>
+      <PageHero crumbs={[{ name: "Careers", href: "/careers/" }]} title="Teach at Tower Hill" intro={<>Tower Hill is growing its teaching team for online international-syllabus classes and in-person seminars in Panadura. Now hiring: an Edexcel IGCSE Chemistry tutor.</>}>
+        <a href="#edexcel-igcse-chemistry-tutor" className="btn btn-primary">See the open role</a>
+        <a href="#apply" className="btn btn-ghost-dark">Apply now</a>
       </PageHero>
 
       <section className="section-y">
@@ -71,14 +71,53 @@ export default function CareersPage() {
                 <a href="#apply" className="btn btn-ghost-light mt-6">Send a general application</a>
               </div>
             ) : (
-              <ul className="divide-y divide-graphite/15 border-y border-graphite/15">
+              <ul className="space-y-6">
                 {openings.map((o) => (
-                  <li key={o.title} className="py-6">
-                    <h3 className="font-display text-xl font-semibold text-midnight">{o.title}</h3>
-                    <p className="text-quiet mt-1">{o.subject}, {o.format}</p>
-                    <p className="mt-3 leading-relaxed">{o.description}</p>
+                  <li key={o.slug} id={o.slug} className="scroll-mt-28 rounded-[1.75rem] bg-white p-7 ring-1 ring-graphite/10 sm:p-10">
+                    <div className="flex flex-wrap items-start justify-between gap-4">
+                      <div>
+                        <h3 className="font-display text-title font-semibold text-midnight">{o.title}</h3>
+                        <p className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-graphite">
+                          <span>{o.typeLabel}</span>
+                          <span>{o.board} {o.level}</span>
+                          <span>{o.format}</span>
+                        </p>
+                      </div>
+                      <span className="rounded-full bg-success/10 px-3 py-1 text-sm font-semibold text-success">Now hiring</span>
+                    </div>
+                    <p className="measure mt-5 leading-relaxed text-graphite">{o.summary}</p>
+                    <div className="mt-8 grid gap-8 md:grid-cols-2">
+                      <div>
+                        <h4 className="font-semibold text-midnight">What you&rsquo;ll do</h4>
+                        <ul className="mt-3 space-y-2">
+                          {o.responsibilities.map((r) => (
+                            <li key={r} className="flex gap-3 leading-relaxed text-graphite">
+                              <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-crescent" aria-hidden="true" />
+                              {r}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                      <div>
+                        <h4 className="font-semibold text-midnight">What we&rsquo;re looking for</h4>
+                        <ul className="mt-3 space-y-2">
+                          {o.requirements.map((r) => (
+                            <li key={r} className="flex gap-3 leading-relaxed text-graphite">
+                              <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-tower" aria-hidden="true" />
+                              {r}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                    <ApplyLink role={`${o.board} ${o.level} ${o.subject}`} className="btn btn-primary mt-9">
+                      Apply for this role
+                    </ApplyLink>
                   </li>
                 ))}
+                <li className="px-2 text-slate">
+                  Teach another subject? <a href="#apply" className="font-semibold text-tower underline">Send a general application.</a>
+                </li>
               </ul>
             )}
           </div>
@@ -104,11 +143,15 @@ export default function CareersPage() {
             "@context": "https://schema.org",
             "@type": "JobPosting",
             title: o.title,
-            description: o.description,
+            description: [o.summary, "Responsibilities: " + o.responsibilities.join("; ") + ".", "Requirements: " + o.requirements.join("; ") + "."].join(" "),
             datePosted: o.posted,
+            ...(o.validThrough ? { validThrough: o.validThrough } : {}),
             employmentType: o.type,
+            directApply: true,
+            applicantLocationRequirements: { "@type": "Country", name: "Sri Lanka" },
             hiringOrganization: { "@type": "Organization", name: site.name, sameAs: abs("/") },
-            jobLocation: { "@type": "Place", address: { "@type": "PostalAddress", streetAddress: fullAddress(), addressCountry: "LK" } },
+            jobLocation: { "@type": "Place", address: { "@type": "PostalAddress", streetAddress: site.locations.main.street, addressLocality: site.locations.main.city, addressRegion: site.locations.main.region, addressCountry: "LK" } },
+            jobLocationType: "TELECOMMUTE",
           }))}
         />
       )}

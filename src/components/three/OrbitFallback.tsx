@@ -10,7 +10,7 @@ export function OrbitFallback() {
   ];
   return (
     <div className="absolute inset-0 overflow-hidden">
-      <svg viewBox="-300 -300 600 600" className="absolute left-1/2 top-[5rem] h-[min(72vw,26rem)] w-[min(72vw,26rem)] -translate-x-1/2 md:left-auto md:right-[2%] md:top-1/2 md:h-[min(62vw,44rem)] md:w-[min(62vw,44rem)] md:-translate-y-1/2 md:translate-x-0">
+      <svg viewBox="-300 -300 600 600" className="absolute left-1/2 top-[5rem] h-[min(72vw,26rem)] w-[min(72vw,26rem)] -translate-x-1/2 xl:left-auto xl:right-[2%] xl:top-1/2 xl:h-[min(52vw,44rem)] xl:w-[min(52vw,44rem)] xl:-translate-y-1/2 xl:translate-x-0">
         <defs>
           <radialGradient id="of-glow">
             <stop offset="0" stopColor="#2c55aa" stopOpacity=".45" />

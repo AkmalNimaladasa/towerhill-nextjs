@@ -23,6 +23,8 @@ export interface Teacher {
   timeline?: TimelineEntry[];
   philosophy?: string[];
   message?: string;
+  /** Shown until the owner supplies a personal message. Attributed, public-domain quotation. */
+  quote?: { text: string; author: string; source: string };
 }
 
 export const faculty: Teacher[] = [
@@ -59,9 +61,12 @@ export const faculty: Teacher[] = [
       "Teach to the specification and the mark scheme, so effort turns into marks.",
       "Look after the student, not only the syllabus: planning, motivation and calm under pressure are taught too.",
     ],
-    // TODO: replace with the owner's own words before launch.
-    message:
-      "A personal message from Ashfaque Anasdeen to students and parents will appear here. (Placeholder: ask the owner for two or three sentences in his own words.)",
+    // TODO: add the owner's own two or three sentences as `message`; the quote below is shown until then.
+    quote: {
+      text: "A teacher affects eternity; he can never tell where his influence stops.",
+      author: "Henry Adams",
+      source: "The Education of Henry Adams, 1907",
+    },
   },
   {
     slug: "nadeeka",

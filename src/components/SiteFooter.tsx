@@ -96,7 +96,7 @@ export function SiteFooter() {
         <div
           aria-hidden="true"
           data-word="Tower Hill"
-          className="pointer-events-none mt-20 select-none font-display text-[clamp(4rem,15vw,15rem)] font-extrabold leading-[0.8] tracking-[-0.04em] text-white/[0.045] before:content-[attr(data-word)]"
+          className="pointer-events-none mt-20 select-none font-display text-[clamp(4rem,15vw,15rem)] font-extrabold leading-[0.8] tracking-[-0.03em] text-white/[0.045] before:content-[attr(data-word)]"
         />
         <div className="flex flex-col gap-2 border-t border-white/10 pt-6 text-sm text-mist sm:flex-row sm:justify-between">
           <p>© {year} {site.name}. {site.tagline}.</p>

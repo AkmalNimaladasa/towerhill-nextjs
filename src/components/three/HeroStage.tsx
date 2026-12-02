@@ -87,6 +87,12 @@ export function HeroStage() {
           <HeroScene tier={tier} active={active} onSelect={select} onReady={() => setReady(true)} />
         </div>
       )}
+      {/* Only promise clickable objects when the interactive 3D scene is actually running */}
+      {webgl && ready && (
+        <p className="pointer-events-none absolute bottom-8 right-28 z-10 hidden text-sm text-mist/80 [animation:rise_.8s_var(--ease-out-expo)_both] xl:block">
+          Click an object in the orbit to open its classes
+        </p>
+      )}
     </div>
   );
 }

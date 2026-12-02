@@ -30,7 +30,7 @@ All content lives in `src/content/`. You rarely need to touch a component.
 | `src/content/gallery.ts` | Gallery photos, captions and categories |
 | `src/content/posts.ts` | Resource articles (set `reviewed: true` after the owner approves each one) |
 | `src/content/faqs.ts` | Frequently asked questions |
-| `src/app/careers/page.tsx` → `openings` | Advertised teaching vacancies (adds JobPosting structured data automatically) |
+| `src/content/careers.ts` | Advertised teaching vacancies (adds JobPosting structured data automatically) |
 | `public/images/` | Photos. Replace with full-resolution originals, keeping the same file names |
 
 ### WhatsApp numbers
@@ -91,4 +91,4 @@ Rebuild and redeploy after any content change.
 
 ## Licences
 
-Fonts: Bricolage Grotesque (SIL OFL 1.1), Geist (SIL OFL 1.1). Icons: Lucide (ISC). All 3D models, SVG graphics and sounds are original to this project. Photographs are the institute's own, cropped from its Instagram posts.
+Fonts: Archivo (SIL OFL 1.1), Geist (SIL OFL 1.1). Icons: Lucide (ISC). All 3D models, SVG graphics and sounds are original to this project. Photographs are the institute's own, cropped from its Instagram posts.
