@@ -351,7 +351,7 @@ function Particles({ count }: { count: number }) {
 function Rig({ children }: { children: React.ReactNode }) {
   const group = useRef<THREE.Group>(null);
   const { camera, viewport, size } = useThree();
-  const narrow = size.width < 768;
+  const narrow = size.width < 1280;
   useFrame((state, d) => {
     const scroll = Math.min(1, window.scrollY / window.innerHeight);
     const px = narrow ? 0 : state.pointer.x;

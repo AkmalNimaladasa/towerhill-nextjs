@@ -37,12 +37,23 @@ export function TeacherApplicationForm({ defaultSubject = "" }: { defaultSubject
   useEffect(() => {
     t0.current = Date.now();
   }, []);
-  const { register, control, handleSubmit, getValues, formState: { errors } } = useForm<Values>({
+  const { register, control, handleSubmit, getValues, setValue, formState: { errors } } = useForm<Values>({
     resolver: zodResolver(schema),
     mode: "onTouched",
     defaultValues: { subject: defaultSubject, experience: "", format: "", consent: false, portfolio: "", website: "" },
   });
   useWatch({ control });
+
+  // Pre-fill the subject when a visitor clicks "Apply for this role" or lands with ?role=
+  useEffect(() => {
+    const apply = (role: string) => setValue("subject", role, { shouldValidate: false });
+    const fromUrl = new URLSearchParams(window.location.search).get("role");
+    if (fromUrl) apply(fromUrl);
+    const onRole = (e: Event) => apply((e as CustomEvent<string>).detail);
+    window.addEventListener("th-apply-role", onRole);
+    return () => window.removeEventListener("th-apply-role", onRole);
+  }, [setValue]);
+
   function onValid() {
     if (getValues("website") || Date.now() - t0.current < 3000) return;
     setReady(true);

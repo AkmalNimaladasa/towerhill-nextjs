@@ -46,8 +46,8 @@ export default function Home() {
       {/* Hero */}
       <section className="on-dark relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-[radial-gradient(120%_90%_at_75%_40%,#163274_0%,#0c1a3a_45%,#070f24_100%)]">
         <HeroStage />
-        <div className="pointer-events-none relative z-10 md:mt-auto">
-          <div className="container-x pb-28 pt-[calc(5.5rem+72vw)] sm:pt-[32rem] md:pb-20 md:pt-40">
+        <div className="pointer-events-none relative z-10 xl:mt-auto">
+          <div className="container-x pb-28 pt-[calc(5.5rem+72vw)] sm:pt-[32rem] xl:pb-20 xl:pt-40">
             <div className="pointer-events-auto max-w-[44rem]">
               <h1 className="font-display text-[length:var(--text-display)] font-bold leading-[0.94] tracking-[-0.03em] text-chalk [animation:rise_1.1s_var(--ease-out-expo)_both]">
                 Clear science.
@@ -82,13 +82,12 @@ export default function Home() {
             </div>
           </div>
         </div>
-        <p className="pointer-events-none absolute bottom-8 right-28 z-10 hidden text-sm text-mist/80 lg:block">Click an object in the orbit to open its classes</p>
       </section>
 
       {/* Positioning */}
       <section className="section-y">
         <div className="container-x">
-          <p className="max-w-[30ch] font-display text-[length:var(--text-headline)] font-semibold leading-[1.04] tracking-[-0.035em] text-midnight">
+          <p className="max-w-[30ch] font-display text-[length:var(--text-headline)] font-semibold leading-[1.04] tracking-[-0.025em] text-midnight">
             A small institute in Keselwatta with one aim: students who understand the subject and feel in control of the exam.
           </p>
           <dl className="mt-16 grid gap-10 sm:grid-cols-3">
@@ -187,7 +186,7 @@ export default function Home() {
               {verifiedFacts.map((f) => (
                 <div key={f.label}>
                   <dt className="sr-only">{f.label}</dt>
-                  <dd className="font-display text-[clamp(2.6rem,2rem+2vw,3.75rem)] font-bold leading-none tracking-[-0.04em] text-chalk">
+                  <dd className="font-display text-[clamp(2.6rem,2rem+2vw,3.75rem)] font-bold leading-none tracking-[-0.03em] text-chalk">
                     <Counter value={f.value} suffix={f.suffix} />
                   </dd>
                   <dd className="text-quiet mt-3 max-w-[22ch] leading-snug" aria-hidden="true">{f.label}</dd>
@@ -208,7 +207,7 @@ export default function Home() {
           <ol className="mt-16 grid gap-10 md:grid-cols-5 md:gap-6">
             {method.map((m, i) => (
               <li key={m.t} className="relative md:pt-10">
-                <span className="num font-display text-5xl font-bold tracking-[-0.04em] text-crescent-ink md:absolute md:top-0">{i + 1}</span>
+                <span className="num font-display text-5xl font-bold tracking-[-0.03em] text-crescent-ink md:absolute md:top-0">{i + 1}</span>
                 <span aria-hidden="true" className="absolute left-12 right-0 top-[1.4rem] hidden h-px bg-graphite/15 md:block" />
                 <h3 className="mt-3 font-display text-xl font-semibold text-midnight md:mt-12">{m.t}</h3>
                 <p className="text-quiet mt-2 leading-relaxed">{m.d}</p>
@@ -332,7 +331,7 @@ export default function Home() {
           <circle cx="300" cy="300" r="250" fill="none" stroke="#1e3f86" strokeWidth="1.5" />
         </svg>
         <div className="container-x relative py-28 sm:py-36">
-          <h2 className="max-w-[14ch] font-display text-[length:var(--text-display)] font-bold leading-[0.95] tracking-[-0.04em] text-chalk">
+          <h2 className="max-w-[14ch] font-display text-[length:var(--text-display)] font-bold leading-[0.95] tracking-[-0.03em] text-chalk">
             Start with thirty free minutes.
           </h2>
           <p className="text-quiet mt-6 max-w-xl text-lg leading-relaxed">

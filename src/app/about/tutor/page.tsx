@@ -72,14 +72,33 @@ export default function TutorPage() {
         </div>
       </section>
 
-      <section className="section-y">
-        <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.4fr]">
-          <h2 className="text-[length:var(--text-headline)] font-semibold text-midnight">A message to students and parents</h2>
-          <blockquote className="rounded-[1.75rem] border-2 border-dashed border-graphite/25 p-8 text-lg leading-relaxed text-slate sm:p-10">
-            <p>{lead.message}</p>
-          </blockquote>
-        </div>
-      </section>
+      {(lead.message || lead.quote) && (
+        <section className="section-y">
+          <div className="container-x">
+            {lead.message ? (
+              <figure className="max-w-4xl">
+                <h2 className="text-[length:var(--text-headline)] font-semibold text-midnight">A message to students and parents</h2>
+                <blockquote className="mt-8 font-display text-[clamp(1.5rem,1.1rem+1.6vw,2.4rem)] font-medium leading-snug text-graphite">
+                  <p>{lead.message}</p>
+                </blockquote>
+                <figcaption className="mt-6 text-slate">{lead.name}</figcaption>
+              </figure>
+            ) : (
+              <figure className="relative max-w-5xl">
+                <svg aria-hidden="true" viewBox="0 0 64 48" className="h-12 w-16 text-crescent">
+                  <path fill="currentColor" d="M0 48V28C0 12 8 3 24 0l3 6C17 9 13 15 13 22h11v26H0Zm37 0V28C37 12 45 3 61 0l3 6c-10 3-14 9-14 16h11v26H37Z" />
+                </svg>
+                <blockquote className="mt-8 font-display text-[clamp(1.9rem,1.2rem+2.8vw,3.6rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-midnight">
+                  <p>{lead.quote!.text}</p>
+                </blockquote>
+                <figcaption className="mt-8 text-lg text-slate">
+                  <span className="font-semibold text-graphite">{lead.quote!.author}</span>, <cite className="not-italic">{lead.quote!.source}</cite>
+                </figcaption>
+              </figure>
+            )}
+          </div>
+        </section>
+      )}
 
       <section className="section-y bg-paper">
         <div className="container-x">

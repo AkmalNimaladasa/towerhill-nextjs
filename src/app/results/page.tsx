@@ -27,7 +27,7 @@ export default function ResultsPage() {
             {verifiedFacts.map((f) => (
               <div key={f.label} className="flex flex-col">
                 <dt className="order-2 mt-3 max-w-[22ch] leading-snug text-graphite">{f.label}</dt>
-                <dd className="order-1 font-display text-[clamp(2.8rem,2rem+3vw,4.5rem)] font-bold leading-none tracking-[-0.04em] text-midnight">
+                <dd className="order-1 font-display text-[clamp(2.8rem,2rem+3vw,4.5rem)] font-bold leading-none tracking-[-0.03em] text-midnight">
                   <Counter value={f.value} suffix={f.suffix} />
                 </dd>
                 <dd className="order-3 mt-1 text-sm text-slate">Source: {f.source}</dd>
